@@ -1,0 +1,43 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>QNX 8.0 Host Forge — IFS Builder &amp; RTOS Analyzer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top">
+    <div><span class="tag">QNX SDP 8.0 HOST TOOL</span><h1>QNX8 Host Forge</h1></div>
+    <div class="bar">
+      <select id="arch"><option value="aarch64le">Target: aarch64le (RPi5 / QEMU)</option><option value="x86_64">Target: x86_64 (QEMU / PC)</option></select>
+      <input id="appName" value="qnx_realtime_node" />
+      <button id="runBtn" class="btn">Analyze &amp; Generate IFS</button>
+      <button id="dlBtn" class="btn alt">Download .build</button>
+    </div>
+  </header>
+  <main class="grid">
+    <section class="card">
+      <h2>1. QNX 8.0 C Source Inspector</h2>
+      <textarea id="cCode" rows="13">#include &lt;stdio.h&gt;
+#include &lt;pthread.h&gt;
+#include &lt;sched.h&gt;
+#include &lt;sys/neutrino.h&gt;
+int main(void) {
+    int chid = ChannelCreate(0);
+    struct sched_param sp = { .sched_priority = 42 };
+    pthread_setschedparam(pthread_self(), SCHED_FIFO, &amp;sp);
+    MsgReceive(chid, NULL, 0, NULL);
+    return 0;
+}</textarea>
+      <div id="auditOut" class="audit"></div>
+    </section>
+    <section class="card">
+      <h2>2. Generated QNX 8.0 mkifs Buildfile &amp; qcc Makefile</h2>
+      <pre id="ifsOut"></pre>
+      <pre id="mkOut"></pre>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

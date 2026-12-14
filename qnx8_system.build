@@ -1,0 +1,11 @@
+[virtual=aarch64le,bios +compress]
+.bootstrap = {
+    startup-bcm2711
+    PATH=/proc/boot procnto-smp-instr
+}
+[+script] .script = {
+    procmgr_symlink ../../proc/boot/libc.so.6 /usr/lib/ldqnx-64.so.2
+    /proc/boot/qnx_realtime_node &
+}
+libc.so
+/proc/boot/qnx_realtime_node=./qnx_realtime_node
